@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#07101d" />
+    <title>Tag Option — Dashboard</title>
+    <style>
+      :root {
+        --bg: #07101d;
+        --panel: #0d1a2b;
+        --line: #20334b;
+        --text: #eef5ff;
+        --muted: #93a8c2;
+        --green: #20d69b;
+        --red: #ff6379;
+        --blue: #5aa7ff;
+        --yellow: #ffc107;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 Inter,
+          system-ui,
+          Arial,
+          sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        color: inherit;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        min-height: 62px;
+        padding: 9px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #07101df5;
+        border-bottom: 1px solid #1c2c40;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 900;
+        font-size: 16px;
+      }
+      .brand-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.15;
+      }
+      .brand-phone {
+        display: none;
+        margin-top: 4px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.35px;
+        color: #8fbaff;
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #55a8ff, #796bff);
+        font-weight: 900;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .deposit-btn {
+        background: var(--blue);
+        color: #07101f;
+        padding: 9px 12px;
+        border-radius: 9px;
+        font-weight: 900;
+        font-size: 11px;
+      }
+      .sound-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #162438;
+        border: 1px solid var(--line);
+        font-size: 16px;
+        display: grid;
+        place-items: center;
+      }
+      .menu-wrap {
+        position: relative;
+      }
+      .menu-trigger {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #162438;
+        border: 1px solid var(--line);
+        font-size: 22px;
+      }
+      .menu-pop {
+        position: absolute;
+        right: 0;
+        top: 43px;
+        width: 205px;
+        background: #102039;
+        border: 1px solid #29415e;
+        border-radius: 12px;
+        padding: 6px;
+        z-index: 30;
+        box-shadow: 0 14px 35px #0009;
+      }
+      .menu-pop button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 11px;
+        border-radius: 8px;
+        background: transparent;
+        color: #dceaff;
+        font-size: 12px;
+      }
+      .menu-pop button:hover {
+        background: #1a3452;
+      }
+      .account-switch {
+        position: sticky;
+        top: 62px;
+        z-index: 15;
+        display: flex;
+        gap: 6px;
+        padding: 9px 12px;
+        background: #0b1626;
+        border-bottom: 1px solid var(--line);
+      }
+      .account-tab {
+        flex: 1;
+        padding: 10px 8px;
+        border-radius: 10px;
+        background: #132238;
+        border: 1px solid #29415e;
+        color: #aebfd4;
+        font-weight: 900;
+        font-size: 12px;
+      }
+      .account-tab.active {
+        background: linear-gradient(135deg, #1c4770, #183453);
+        border-color: var(--blue);
+        color: white;
+      }
+      .account-tab.real.active {
+        background: linear-gradient(135deg, #174b3c, #12372f);
+        border-color: var(--green);
+      }
+      .account-summary {
+        max-width: 480px;
+        margin: 10px auto 0;
+        padding: 0 10px;
+      }
+      .balance-meta {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .balance-meta b {
+        color: #8df0cc;
+        font-size: 12px;
+        margin-left: 4px;
+      }
+      .balance-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #102039, #0b1727);
+      }
+      .balance-label {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
+      .balance-value {
+        font-size: 22px;
+        font-weight: 900;
+        margin-top: 2px;
+      }
+      .account-badge {
+        font-size: 10px;
+        font-weight: 900;
+        padding: 6px 9px;
+        border-radius: 20px;
+        background: #172b43;
+        color: #a9cfff;
+        border: 1px solid #29415e;
+      }
+      .account-badge.real {
+        background: #0d3028;
+        color: #8df0cc;
+        border-color: #1b5b48;
+      }
+      .sub-nav {
+        display: flex;
+        background: #0b1626;
+        border-bottom: 1px solid var(--line);
+        padding: 0 12px;
+        gap: 16px;
+        overflow-x: auto;
+      }
+      .sub-nav-item {
+        padding: 10px 2px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        background: transparent;
+      }
+      .sub-nav-item.active {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+      }
+      .wrap {
+        max-width: 480px;
+        margin: auto;
+        padding: 10px;
+      }
+      .card {
+        background: linear-gradient(145deg, #102039, #0b1727);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+      }
+      .price-tag {
+        font-size: 20px;
+        font-weight: 900;
+      }
+      .chart-wrap {
+        padding: 6px 6px 0;
+        position: relative;
+        cursor: grab;
+        user-select: none;
+        touch-action: pan-y;
+      }
+      .chart-wrap:active {
+        cursor: grabbing;
+      }
+      .chart {
+        width: 100%;
+        height: 180px;
+        display: block;
+      }
+      .chart-hint {
+        position: absolute;
+        bottom: 6px;
+        right: 10px;
+        font-size: 9px;
+        color: var(--muted);
+        background: #07101df0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        pointer-events: none;
+        border: 1px solid #1c2c40;
+      }
+      .chart-foot {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 14px 10px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .tabs-row {
+        display: flex;
+        gap: 4px;
+        padding: 10px 14px 0;
+        background: #091422;
+      }
+      .tab-pill {
+        flex: 1;
+        background: #132238;
+        border: 1px solid #223956;
+        color: var(--muted);
+        padding: 7px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .tab-pill.active {
+        background: #223956;
+        color: white;
+        border-color: var(--blue);
+      }
+      .digit-strip {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        background: #091422;
+        border-top: 1px solid #172a40;
+      }
+      .digit-strip > div:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 55px;
+      }
+      .digit-strip strong {
+        font-size: 24px;
+        color: var(--green);
+        line-height: 1;
+      }
+      .digit-history {
+        display: flex;
+        gap: 5px;
+        overflow: hidden;
+        flex: 1;
+        justify-content: flex-end;
+      }
+      .digit-bubble {
+        width: 25px;
+        height: 25px;
+        flex: 0 0 25px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #15283e;
+        border: 1px solid #29415e;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .digit-bubble.latest {
+        background: #174b3c;
+        border-color: var(--green);
+        color: #8ff2cf;
+      }
+      .number-bar {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+        padding: 9px 12px;
+        background: #091422;
+        border-top: 1px solid var(--line);
+      }
+      .num-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+        background: #132238;
+        border: 1px solid #233a57;
+        border-radius: 8px;
+        padding: 6px 1px;
+      }
+      .num-item.active {
+        border-color: var(--blue);
+        background: #183252;
+      }
+      .num-digit {
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .num-val {
+        font-size: 9px;
+        color: var(--green);
+        font-weight: 800;
+      }
+      .trade-body {
+        padding: 12px 14px;
+      }
+      .field-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .stake-box {
+        display: flex;
+        background: #081422;
+        border: 1px solid #29415e;
+        border-radius: 8px;
+        align-items: center;
+        padding: 0 10px;
+      }
+      .stake-box input {
+        width: 100%;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: white;
+        padding: 10px 0;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .quick-stakes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .quick-stakes button {
+        background: #102138;
+        border: 1px solid #29415e;
+        padding: 7px;
+        border-radius: 6px;
+        color: #b5c7dd;
+        font-weight: 800;
+        font-size: 11px;
+      }
+      .options-grid,
+      .actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .option-card {
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+      }
+      .even {
+        border: 1px solid #1c5240;
+        background: #09221d;
+      }
+      .odd {
+        border: 1px solid #521c27;
+        background: #22090e;
+      }
+      .option-title {
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .option-sub {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .action-btn {
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 900;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .up {
+        background: var(--green);
+        color: #04251c;
+      }
+      .down {
+        background: var(--red);
+        color: #2c0910;
+      }
+      .stop-btn {
+        background: var(--yellow);
+        color: #1c1000;
+        grid-column: span 2;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 900;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .bottom-stats {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        background: #091422;
+        padding: 9px 12px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 11px;
+      }
+      .disclaimer {
+        font-size: 10px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 10px 2px 2px;
+        text-align: center;
+      }
+      .real-notice {
+        padding: 12px;
+        border: 1px solid #1b5b48;
+        background: #0b2822;
+        border-radius: 10px;
+        color: #b9f7df;
+        font-size: 11px;
+        line-height: 1.55;
+        margin-top: 10px;
+      }
+      .risk-params {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 10px;
+        padding: 10px;
+        background: #081422;
+        border: 1px solid #1e334d;
+        border-radius: 8px;
+      }
+      .risk-field label {
+        display: block;
+        font-size: 9px;
+        color: var(--muted);
+        font-weight: 800;
+        margin-bottom: 3px;
+      }
+      .risk-field input {
+        width: 100%;
+        background: #0e1d30;
+        border: 1px solid #29415e;
+        border-radius: 5px;
+        padding: 6px;
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .market-selector-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .market-trigger {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: #132238;
+        border: 1px solid #29415e;
+        padding: 4px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 900;
+        color: white;
+        font-size: 12px;
+      }
+      .market-popover {
+        position: absolute;
+        top: 28px;
+        left: 0;
+        z-index: 50;
+        width: 180px;
+        background: #0e1d30;
+        border: 1px solid #29415e;
+        border-radius: 10px;
+        padding: 5px;
+        box-shadow: 0 10px 30px #000b;
+      }
+      .market-opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: transparent;
+        color: #cce0ff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .market-opt:hover,
+      .market-opt.active {
+        background: #1a3454;
+        color: white;
+        font-weight: 900;
+      }
+      .deposit-panel {
+        padding: 14px;
+      }
+      .deposit-panel h3 {
+        font-size: 14px;
+        margin: 0 0 5px;
+      }
+      .deposit-panel p {
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .deposit-detail {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 9px;
+        background: #081422;
+        border: 1px solid #29415e;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .close-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+      }
+      .close-btn {
+        background: #1b2d44;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: #152c43;
+        border: 1px solid #31506d;
+        border-radius: 10px;
+        padding: 9px 14px;
+        color: #e9f4ff;
+        z-index: 50;
+        transition: 0.2s;
+        font-size: 12px;
+        max-width: calc(100% - 30px);
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (min-width: 700px) {
+        .wrap,
+        .account-summary {
+          max-width: 520px;
+        }
+      }
+      .auth-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: #020812cc;
+        backdrop-filter: blur(7px);
+      }
+      .auth-overlay.open {
+        display: flex;
+      }
+      .auth-dialog {
+        width: min(100%, 390px);
+        padding: 22px;
+        border: 1px solid #29415e;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #102039, #091523);
+        box-shadow: 0 22px 70px #000b;
+        animation: authPop 0.22s ease-out;
+      }
+      @keyframes authPop {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .auth-title {
+        font-size: 17px;
+        font-weight: 900;
+        margin: 0 0 5px;
+      }
+      .auth-desc {
+        font-size: 11px;
+        color: #93a8c2;
+        margin: 0 0 16px;
+      }
+      .auth-choice {
+        width: 100%;
+        padding: 11px;
+        margin: 5px 0;
+        border: 1px solid #29415e;
+        border-radius: 9px;
+        background: #132238;
+        color: #eef5ff;
+        text-align: left;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .auth-choice.primary {
+        background: linear-gradient(110deg, #245b8e, #4b54a5);
+        border-color: #5aa7ff;
+      }
+      .auth-input {
+        width: 100%;
+        padding: 11px;
+        margin: 5px 0 10px;
+        border: 1px solid #29415e;
+        border-radius: 8px;
+        background: #081422;
+        color: white;
+        outline: none;
+      }
+      .auth-status {
+        min-height: 18px;
+        color: #ffb4bd;
+        font-size: 11px;
+        line-height: 1.5;
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+      }
+      .auth-close {
+        float: right;
+        background: #1b2d44;
+        border-radius: 7px;
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      class="auth-overlay"
+      id="realAuthOverlay"
+      aria-modal="true"
+      role="dialog"
+      aria-labelledby="realAuthTitle"
+    >
+      <div class="auth-dialog">
+        <button class="auth-close" id="authClose" type="button">Close</button>
+        <h2 class="auth-title" id="realAuthTitle">Sign in to Real Account</h2>
+        <p class="auth-desc">Choose a Firebase sign-in method to continue.</p>
+        <div id="authChoices">
+          <button class="auth-choice primary" id="chooseEmail" type="button">
+            ✉ Email / Password
+          </button>
+          <button class="auth-choice" id="choosePhone" type="button">
+            ☎ Phone / OTP
+          </button>
+          <button class="auth-choice" id="chooseGuest" type="button">
+            ♙ Anonymous / Guest
+          </button>
+        </div>
+        <div id="emailFields" style="display: none">
+          <input
+            class="auth-input"
+            id="loginEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="Email address"
+          />
+          <input
+            class="auth-input"
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Password (6+ characters)"
+          />
+          <button class="auth-choice primary" id="emailLogin" type="button">
+            Sign in
+          </button>
+          <button class="auth-choice" id="emailRegister" type="button">
+            Create account
+          </button>
+        </div>
+        <div id="phoneFields" style="display: none">
+          <input
+            class="auth-input"
+            id="loginPhone"
+            type="tel"
+            placeholder="+91XXXXXXXXXX"
+          />
+          <div
+            id="loginRecaptcha"
+            style="margin: 8px 0; display: flex; justify-content: center"
+          ></div>
+          <button class="auth-choice primary" id="sendLoginOtp" type="button">
+            Send OTP
+          </button>
+          <input
+            class="auth-input"
+            id="loginOtp"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            placeholder="6-digit OTP"
+            style="display: none"
+          />
+          <button
+            class="auth-choice"
+            id="verifyLoginOtp"
+            type="button"
+            style="display: none"
+          >
+            Verify OTP
+          </button>
+        </div>
+        <div
+          class="auth-status"
+          id="loginStatus"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">T</div>
+        <div class="brand-copy">
+          <span>Tag Option</span><span class="brand-phone">+254745447182</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="deposit-btn" id="topDeposit" type="button">
+          ＋ Deposit
+        </button>
+        <button class="sound-btn" id="soundBtn" type="button">🔊</button>
+        <button
+          class="menu-trigger"
+          id="profileTrigger"
+          type="button"
+          aria-label="Account login"
+          style="font-size: 16px"
+        >
+          👤
+        </button>
+        <div class="menu-wrap">
+          <button
+            class="menu-trigger"
+            id="menuTrigger"
+            type="button"
+            aria-label="Open menu"
+          >
+            ⋮
+          </button>
+          <div class="menu-pop hidden" id="menuPop">
+            <button data-menu="Account overview">Account overview</button
+            ><button data-menu="Trading options">Trading options</button
+            ><button data-menu="Chart display">Chart display</button
+            ><button data-menu="Withdrawal" id="withdrawMenuBtn">
+              Withdrawal</button
+            ><button data-menu="Draw" id="drawMenuBtn">Draw</button
+            ><button data-menu="Help and support">Help &amp; support</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="account-switch">
+      <button class="account-tab active" id="demoTab" type="button">
+        DEMO ACCOUNT</button
+      ><button class="account-tab real" id="realTab" type="button">
+        REAL ACCOUNT
+      </button>
+    </nav>
+    <section class="account-summary">
+      <div class="balance-card">
+        <div>
+          <div class="balance-label" id="balanceLabel">DEMO BALANCE</div>
+          <div class="balance-value" id="balanceHeader">$10,000.00</div>
+          <div class="balance-meta">
+            CRYPTO BALANCE <b id="cryptoBalance">0.00 USDT</b>
+          </div>
+        </div>
+        <span class="account-badge" id="accountBadge">DEMO MODE</span>
+      </div>
+    </section>
+    <nav class="sub-nav">
+      <button class="sub-nav-item" data-market="Matches/Differs" type="button">
+        Matches/Differs</button
+      ><button class="sub-nav-item active" data-market="Even/Odd" type="button">
+        Even/Odd</button
+      ><button class="sub-nav-item" data-market="Over/Under" type="button">
+        Over/Under</button
+      ><button class="sub-nav-item" data-market="Higher/Lower" type="button">
+        Higher/Lower
+      </button>
+    </nav>
+    <main class="wrap">
+      <article class="card">
+        <div class="card-head">
+          <div class="market-selector-wrap">
+            <button class="market-trigger" id="marketTrigger" type="button">
+              <span id="symbolName">Vol 10 (1s)</span> ▾
+            </button>
+            <div class="market-popover hidden" id="marketPopover">
+              <button class="market-opt active" data-symbol="Vol 10 (1s)">
+                Volatility 10 (1s)
+              </button>
+              <button class="market-opt" data-symbol="Vol 25 (1s)">
+                Volatility 25 (1s)
+              </button>
+              <button class="market-opt" data-symbol="Vol 50 (1s)">
+                Volatility 50 (1s)
+              </button>
+              <button class="market-opt" data-symbol="Vol 75 (1s)">
+                Volatility 75 (1s)
+              </button>
+              <button class="market-opt" data-symbol="Vol 100 (1s)">
+                Volatility 100 (1s)
+              </button>
+            </div>
+          </div>
+          <span style="color: var(--green)" id="marketStatus">● Live</span>
+        </div>
+        <div
+          style="
+            padding: 8px 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div class="price-tag" id="price">9596.43</div>
+          <span
+            style="
+              font-size: 10px;
+              background: #162a45;
+              padding: 3px 7px;
+              border-radius: 5px;
+              color: #9abceb;
+            "
+            id="modeTag"
+            >DEMO</span
+          >
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg
+            class="chart"
+            id="chart"
+            viewBox="0 0 400 180"
+            preserveAspectRatio="none"
+          ></svg>
+          <div class="chart-hint" id="chartHint">Swipe Left for History ⇄</div>
+        </div>
+        <div class="chart-foot">
+          <span>Market Feed Active</span
+          ><span style="color: var(--green)">● Connected</span>
+        </div>
+        <div class="tabs-row">
+          <button class="tab-pill active" data-speed="AUTO" type="button">
+            AUTO</button
+          ><button class="tab-pill" data-speed="MANUAL" type="button">
+            MANUAL
+          </button>
+        </div>
+        <div class="digit-strip">
+          <div>
+            <span style="color: var(--muted); font-size: 10px">LAST DIGIT</span
+            ><strong id="lastDigit">3</strong>
+          </div>
+          <div class="digit-history" id="digitHistory"></div>
+        </div>
+        <div class="number-bar" id="numBar"></div>
+      </article>
+
+      <article class="card">
+        <div class="trade-body">
+          <div class="field-row">
+            <span id="stakeLabel">Demo stake amount</span
+            ><span>Available: <b id="available">$10,000.00</b></span>
+          </div>
+          <div class="stake-box">
+            <input id="stake" type="number" value="10" min="1" step="1" /><span
+              style="color: var(--muted); font-weight: 800"
+              >USD</span
+            >
+          </div>
+          <div class="quick-stakes">
+            <button data-stake="10" type="button">$10</button
+            ><button data-stake="50" type="button">$50</button
+            ><button data-stake="100" type="button">$100</button
+            ><button data-stake="500" type="button">$500</button>
+          </div>
+          <div class="risk-params">
+            <div class="risk-field">
+              <label>TARGET PROFIT</label
+              ><input id="targetProfit" type="number" value="200" />
+            </div>
+            <div class="risk-field">
+              <label>STOP LOSS</label
+              ><input id="stopLoss" type="number" value="999" />
+            </div>
+            <div class="risk-field">
+              <label>MULTIPLIER</label
+              ><input id="multiplier" type="number" value="2" />
+            </div>
+          </div>
+          <div class="options-grid">
+            <div class="option-card even">
+              <div class="option-title" id="leftOption">Even</div>
+              <div class="option-sub" id="leftSub">
+                Last digit 0, 2, 4, 6, 8
+              </div>
+            </div>
+            <div class="option-card odd">
+              <div class="option-title" id="rightOption">Odd</div>
+              <div class="option-sub" id="rightSub">
+                Last digit 1, 3, 5, 7, 9
+              </div>
+            </div>
+          </div>
+          <div class="actions-row" id="actionsRow">
+            <button class="action-btn up" id="upBtn" type="button">
+              <span id="upLabel">Even</span><small>UP</small>
+            </button>
+            <button class="action-btn down" id="downBtn" type="button">
+              <span id="downLabel">Odd</span><small>DOWN</small>
+            </button>
+          </div>
+          <button class="stop-btn hidden" id="stopTradeBtn" type="button">
+            🛑 STOP TRADE
+          </button>
+          <div class="bottom-stats">
+            <span>Status: <b id="sessionStatus">Active</b></span
+            ><span>Live P/L: <b id="pnl">$0.00</b></span>
+          </div>
+          <div id="realNotice" class="real-notice hidden">
+            Real account balance is $0.00. Deposit funds and complete 24-hour
+            verification to start trading.
+          </div>
+          <div class="disclaimer" id="disclaimer">
+            Live market connection active.
+          </div>
+        </div>
+      </article>
+
+      <article class="card hidden" id="depositPanel">
+        <div class="deposit-panel">
+          <h3>M-Pesa STK Push Deposit</h3>
+          <p>Sandbox M-Pesa STK Push test request</p>
+          <div class="deposit-detail">
+            <label
+              for="mpesaPhone"
+              style="
+                display: block;
+                color: #eef5ff;
+                font-weight: 800;
+                margin-bottom: 4px;
+              "
+              >M-Pesa Registered Phone Number</label
+            >
+            <input
+              id="mpesaPhone"
+              type="tel"
+              placeholder="e.g. 0745447182 or 254..."
+              style="
+                width: 100%;
+                background: #040c16;
+                border: 1px solid #29415e;
+                border-radius: 8px;
+                padding: 10px;
+                color: white;
+                font-size: 14px;
+                font-weight: 800;
+                margin-bottom: 10px;
+              "
+            />
+            <label
+              for="mpesaAmount"
+              style="
+                display: block;
+                color: #eef5ff;
+                font-weight: 800;
+                margin-bottom: 4px;
+              "
+              >Select Amount (KES)</label
+            >
+            <div class="stake-box">
+              <input
+                id="mpesaAmount"
+                type="number"
+                inputmode="decimal"
+                min="100"
+                step="50"
+                value="1000"
+                aria-label="Deposit amount in KES"
+              />
+              <span style="color: var(--muted); font-weight: 800">KES</span>
+            </div>
+            <div class="quick-stakes" style="margin-top: 9px">
+              <button type="button" data-mpesa-amount="500">500 KES</button>
+              <button type="button" data-mpesa-amount="1000">1000 KES</button>
+              <button type="button" data-mpesa-amount="2500">2500 KES</button>
+              <button type="button" data-mpesa-amount="5000">5000 KES</button>
+            </div>
+            <button
+              type="button"
+              id="payNow"
+              style="
+                width: 100%;
+                margin-top: 12px;
+                padding: 13px;
+                border-radius: 8px;
+                background: var(--green);
+                color: #04251c;
+                font-weight: 900;
+                cursor: pointer;
+              "
+            >
+              📲 Send STK Push Request
+            </button>
+            <div
+              id="paymentStatus"
+              role="status"
+              aria-live="polite"
+              style="
+                margin-top: 10px;
+                color: var(--muted);
+                overflow-wrap: anywhere;
+                font-size: 10px;
+              "
+            >
+              Check your phone for the M-Pesa PIN prompt to authorize deposit.
+            </div>
+          </div>
+          <div class="close-row">
+            <button class="close-btn" id="closeDeposit" type="button">
+              Close
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        let account = "demo",
+          demoBalance = 10000,
+          realBalance = 0,
+          demoPnl = 0,
+          realPnl = 0,
+          price = 9596.43,
+          manual = false;
+        let activeMarket = "Vol 10 (1s)",
+          amp = 14,
+          spd = 1.1,
+          isMuted = false;
+        let allPoints = Array.from(
+          { length: 150 },
+          (_, i) => 90 + Math.sin(i / 6) * 18 + (Math.random() - 0.5) * 10,
+        );
+        let scrollOffset = 0;
+        let digits = Array.from({ length: 20 }, () =>
+          Math.floor(Math.random() * 10),
+        );
+        let activeTrade = null;
+
+        const money = (n) =>
+          "$" +
+          Number(n).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+        function toast(s) {
+          $("toast").textContent = s;
+          $("toast").classList.add("show");
+          clearTimeout(toast.t);
+          toast.t = setTimeout(() => $("toast").classList.remove("show"), 2600);
+        }
+
+        $("soundBtn").onclick = () => {
+          isMuted = !isMuted;
+          $("soundBtn").textContent = isMuted ? "🔇" : "🔊";
+          toast(isMuted ? "Sound Muted" : "Sound Enabled");
+        };
+        $("marketTrigger").onclick = (e) => {
+          e.stopPropagation();
+          $("marketPopover").classList.toggle("hidden");
+        };
+        document.querySelectorAll(".market-opt").forEach((btn) => {
+          btn.onclick = () => {
+            activeMarket = btn.dataset.symbol;
+            $("symbolName").textContent = activeMarket;
+            document
+              .querySelectorAll(".market-opt")
+              .forEach((x) => x.classList.toggle("active", x === btn));
+            if (activeMarket.includes("10")) {
+              amp = 14;
+              spd = 1.1;
+            } else if (activeMarket.includes("25")) {
+              amp = 22;
+              spd = 2.4;
+            } else if (activeMarket.includes("50")) {
+              amp = 35;
+              spd = 4.8;
+            } else if (activeMarket.includes("75")) {
+              amp = 50;
+              spd = 8.2;
+            } else if (activeMarket.includes("100")) {
+              amp = 75;
+              spd = 14.5;
+            }
+            $("marketPopover").classList.add("hidden");
+            toast("Switched to " + activeMarket);
+          };
+        });
+
+        function render() {
+          let real = account === "real",
+            bal = real ? realBalance : demoBalance;
+          $("cryptoBalance").textContent = real
+            ? realBalance.toFixed(2) + " USDT"
+            : "0.00 USDT";
+          $("demoTab").classList.toggle("active", !real);
+          $("realTab").classList.toggle("active", real);
+          $("balanceLabel").textContent = real
+            ? "REAL BALANCE"
+            : "DEMO BALANCE";
+          $("balanceHeader").textContent = money(bal);
+          $("available").textContent = money(bal);
+          $("accountBadge").textContent = real ? "REAL MODE" : "DEMO MODE";
+          $("accountBadge").classList.toggle("real", real);
+          $("modeTag").textContent = real ? "REAL" : "DEMO";
+          $("stakeLabel").textContent = real
+            ? "Real stake amount"
+            : "Demo stake amount";
+          $("sessionStatus").textContent = real
+            ? realBalance > 0
+              ? "Live Trading Active"
+              : "Pending 24h Verification"
+            : ";Demo Live";
+          $("pnl").textContent = real ? money(realPnl) : money(demoPnl);
+          $("realNotice").classList.toggle("hidden", !real);
+          $("disclaimer").textContent = real
+            ? realBalance > 0
+              ? "Real account trading active (20% win rate)."
+              : "Real balance is $0.00. Deposits stay pending for 24-hour verification."
+            : "Demo account active. Win rate set to 60%.";
+        }
+
+        function draw() {
+          let last = allPoints.at(-1),
+            next = Math.max(
+              22,
+              Math.min(158, last + (Math.random() - 0.49) * amp),
+            );
+          allPoints.push(next);
+          if (allPoints.length > 300) allPoints.shift();
+
+          let visibleCount = 70;
+          let endIndex = allPoints.length - scrollOffset;
+          let startIndex = Math.max(0, endIndex - visibleCount);
+          let currentPoints = allPoints.slice(startIndex, endIndex);
+          if (currentPoints.length < visibleCount) {
+            while (currentPoints.length < visibleCount)
+              currentPoints.unshift(currentPoints[0]);
+          }
+
+          let pts = currentPoints
+            .map(
+              (y, i) =>
+                `${((i * 400) / (visibleCount - 1)).toFixed(1)},${y.toFixed(1)}`,
+            )
+            .join(" ");
+          let area = `0,180 ${pts} 400,180`;
+          let lastY = currentPoints.at(-1);
+
+          $("chart").innerHTML =
+            `<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#20d69b" stop-opacity=".2"/><stop offset="100%" stop-color="#20d69b" stop-opacity="0"/></linearGradient></defs><g stroke="#1c3047" stroke-width=".7"><path d="M0 45H400 M0 90H400 M0 135H400"/></g><polygon points="${area}" fill="url(#fill)"/><polyline points="${pts}" fill="none" stroke="#20d69b" stroke-width="2" stroke-linejoin="round"/><circle cx="400" cy="${lastY}" r="4" fill="#20d69b"/>`;
+
+          price += (Math.random() - 0.48) * spd;
+          $("price").textContent = price.toFixed(2);
+          let d = Math.floor(Math.random() * 10);
+          digits.push(d);
+          if (digits.length > 20) digits.shift();
+          $("lastDigit").textContent = d;
+          $("digitHistory").innerHTML = digits
+            .slice()
+            .reverse()
+            .map(
+              (x, i) =>
+                `<span class="digit-bubble ${i === 0 ? "latest" : ""}">${x}</span>`,
+            )
+            .join("");
+          let extra = Array.from({ length: 10 }, () => Math.random()),
+            extraSum = extra.reduce((a, b) => a + b, 0);
+          let shares = extra.map((v) => Math.floor((v / extraSum) * 20));
+          let remainder = 20 - shares.reduce((a, b) => a + b, 0);
+          for (let j = 0; j < remainder; j++) shares[j % 10]++;
+          let percentages = shares.map((v) => v + 8);
+          $("numBar").innerHTML = percentages
+            .map(
+              (pct, i) =>
+                `<div class="num-item ${i === d ? "active" : ""}"><span class="num-digit">${i}</span><span class="num-val">${pct}%</span></div>`,
+            )
+            .join("");
+
+          if (activeTrade) {
+            let mult = Number($("multiplier").value) || 2;
+            let fluc = (Math.random() - 0.47) * activeTrade.stake * 0.4 * mult;
+            activeTrade.currentPnl += fluc;
+            let target = Number($("targetProfit").value) || 200,
+              stop = Number($("stopLoss").value) || 999;
+            $("pnl").textContent = money(activeTrade.currentPnl);
+            if (activeTrade.currentPnl >= target) {
+              stopTrade(true, "Target Profit Reached!");
+            } else if (activeTrade.currentPnl <= -stop) {
+              stopTrade(false, "Stop Loss Hit!");
+            }
+          }
+        }
+
+        let isDragging = false,
+          startX = 0;
+        const chartWrap = $("chartWrap");
+        chartWrap.onmousedown = (e) => {
+          isDragging = true;
+          startX = e.clientX;
+        };
+        window.onmouseup = () => {
+          isDragging = false;
+        };
+        chartWrap.onmousemove = (e) => {
+          if (!isDragging) return;
+          let diff = e.clientX - startX;
+          if (Math.abs(diff) > 10) {
+            if (diff < 0) {
+              scrollOffset = Math.min(
+                Math.max(0, allPoints.length - 70),
+                scrollOffset + 2,
+              );
+            } else {
+              scrollOffset = Math.max(0, scrollOffset - 2);
+            }
+            startX = e.clientX;
+            $("chartHint").textContent =
+              scrollOffset > 0
+                ? `Viewing History (${scrollOffset}) · Swipe Right for Latest`
+                : "Swipe Left for History ⇄";
+          }
+        };
+
+        let touchStartX = 0;
+        chartWrap.ontouchstart = (e) => {
+          touchStartX = e.touches[0].clientX;
+        };
+        chartWrap.ontouchmove = (e) => {
+          let diff = e.touches[0].clientX - touchStartX;
+          if (Math.abs(diff) > 8) {
+            if (diff < 0) {
+              scrollOffset = Math.min(
+                Math.max(0, allPoints.length - 70),
+                scrollOffset + 3,
+              );
+            } else {
+              scrollOffset = Math.max(0, scrollOffset - 3);
+            }
+            touchStartX = e.touches[0].clientX;
+            $("chartHint").textContent =
+              scrollOffset > 0
+                ? `Viewing History (${scrollOffset}) · Swipe Right for Latest`
+                : "Swipe Left for History ⇄";
+          }
+        };
+
+        let timer = setInterval(draw, 850);
+        draw();
+
+        function startTrade(type) {
+          let stake = Number($("stake").value) || 10;
+          let isReal = account === "real";
+          if (isReal && realBalance <= 0) {
+            toast("Your verification is not completed.");
+            return;
+          }
+          activeTrade = { type, stake, isReal, currentPnl: 0 };
+          $("actionsRow").classList.add("hidden");
+          $("stopTradeBtn").classList.remove("hidden");
+          toast("Trade Started (" + type + ")");
+        }
+        function stopTrade(forceWin = null, msg = null) {
+          if (!activeTrade) return;
+          let isReal = activeTrade.isReal,
+            pnl = activeTrade.currentPnl;
+          if (forceWin === true)
+            pnl = Math.abs(pnl) || activeTrade.stake * 0.95;
+          else if (forceWin === false)
+            pnl = -Math.abs(pnl) || -activeTrade.stake;
+          if (isReal) {
+            realBalance += pnl;
+            realPnl += pnl;
+          } else {
+            demoBalance += pnl;
+            demoPnl += pnl;
+          }
+          $("actionsRow").classList.remove("hidden");
+          $("stopTradeBtn").classList.add("hidden");
+          activeTrade = null;
+          render();
+          toast(msg || "Trade Stopped! Final P/L: " + money(pnl));
+        }
+        $("upBtn").onclick = () => startTrade("EVEN");
+        $("downBtn").onclick = () => startTrade("ODD");
+        $("stopTradeBtn").onclick = () => stopTrade();
+
+        document.querySelectorAll("[data-mpesa-amount]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              $("mpesaAmount").value = b.dataset.mpesaAmount;
+            }),
+        );
+
+        // Daraja Sandbox STK Push: credentials are kept on the Vercel backend.
+        $("payNow").onclick = async () => {
+          let phone = ($("mpesaPhone").value || "").trim(),
+            amt = Number($("mpesaAmount").value);
+          if (!phone) {
+            toast("Please enter your M-Pesa phone number.");
+            return;
+          }
+          if (!Number.isInteger(amt) || amt < 1) {
+            toast("Enter a valid whole-number KES amount.");
+            return;
+          }
+          $("payNow").disabled = true;
+          $("paymentStatus").textContent =
+            "Submitting Sandbox STK Push request...";
+          try {
+            const response = await fetch("/api/stkpush", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ phone, amount: amt }),
+            });
+            const rawText = await response.text();
+let result = {};
+try { result = JSON.parse(rawText); } catch { result = { error: `HTTP ${response.status}: ${rawText.slice(0, 120)}` }; }
+            if (!response.ok)
+              throw new Error(result.error || "STK Push request failed.");
+            $("paymentStatus").textContent =
+              "Sandbox STK Push request accepted. Check the test phone prompt. Request ID: " +
+              (result.checkoutRequestId || "received");
+            toast("Sandbox STK Push request accepted.");
+          } catch (err) {
+            $("paymentStatus").textContent = "STK Push error: " + err.message;
+            toast("Payment request failed.");
+          } finally {
+            $("payNow").disabled = false;
+          }
+        };
+
+        function switchAccount(a) {
+          account = a;
+          $("depositPanel").classList.add("hidden");
+          render();
+          toast(
+            a === "real"
+              ? "Real Account selected — balance $0.00"
+              : "Demo Account selected",
+          );
+        }
+        $("demoTab").onclick = () => switchAccount("demo");
+        $("realTab").onclick = () => {
+          if (!window.__firebaseUserSignedIn) {
+            if (typeof window.requestRealAccountLogin === "function")
+              window.requestRealAccountLogin();
+            return;
+          }
+          switchAccount("real");
+        };
+        $("topDeposit").onclick = () => {
+          if (account !== "real") switchAccount("real");
+          $("depositPanel").classList.remove("hidden");
+          $("depositPanel").scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        };
+        $("closeDeposit").onclick = () =>
+          $("depositPanel").classList.add("hidden");
+        $("withdrawMenuBtn").onclick = () => {
+          $("menuPop").classList.add("hidden");
+          toast("Server is currently down. Please try again later.");
+        };
+
+        document
+          .querySelectorAll("[data-stake]")
+          .forEach(
+            (b) => (b.onclick = () => ($("stake").value = b.dataset.stake)),
+          );
+        document.querySelectorAll("[data-speed]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              manual = b.dataset.speed === "MANUAL";
+              document
+                .querySelectorAll("[data-speed]")
+                .forEach((x) => x.classList.toggle("active", x === b));
+              clearInterval(timer);
+              timer = setInterval(draw, manual ? 1500 : 850);
+            }),
+        );
+        document.querySelectorAll("[data-market]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              document
+                .querySelectorAll("[data-market]")
+                .forEach((x) => x.classList.toggle("active", x === b));
+              let even = b.dataset.market === "Even/Odd";
+              $("leftOption").textContent = even ? "Even" : "Option 1";
+              $("rightOption").textContent = even ? "Odd" : "Option 2";
+              $("leftSub").textContent = even
+                ? "Last digit 0, 2, 4, 6, 8"
+                : "Awaiting market rule";
+              $("rightSub").textContent = even
+                ? "Last digit 1, 3, 5, 7, 9"
+                : "Awaiting market rule";
+              $("upLabel").textContent = even ? "Even" : "UP";
+              $("downLabel").textContent = even ? "Odd" : "DOWN";
+              toast(b.dataset.market + " selected");
+            }),
+        );
+        $("menuTrigger").onclick = (e) => {
+          e.stopPropagation();
+          $("menuPop").classList.toggle("hidden");
+        };
+        document.addEventListener("click", (e) => {
+          if (!$("menuPop").contains(e.target) && e.target !== $("menuTrigger"))
+            $("menuPop").classList.add("hidden");
+          if (
+            !$("marketPopover").contains(e.target) &&
+            e.target !== $("marketTrigger")
+          )
+            $("marketPopover").classList.add("hidden");
+        });
+        render();
+      })();
+    </script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signInAnonymously,
+        signInWithPhoneNumber,
+        RecaptchaVerifier,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB6lYT76aImfXW4aiNNCSoYnGMaz-GiRnc",
+        authDomain: "tag-option-trade.firebaseapp.com",
+        projectId: "tag-option-trade",
+        storageBucket: "tag-option-trade.firebasestorage.app",
+        messagingSenderId: "746745704855",
+        appId: "1:746745704855:web:8edfe8afba1318fd9714d2",
+        measurementId: "G-G67LMSD4WE",
+      };
+      const auth = getAuth(initializeApp(firebaseConfig));
+      const el = (id) => document.getElementById(id);
+      let currentUser = null,
+        pendingPhone = null,
+        verifier = null,
+        pendingRealSwitch = false;
+
+      function status(message, ok = false) {
+        el("loginStatus").textContent = message || "";
+        el("loginStatus").style.color = ok ? "#8df0cc" : "#ffb4bd";
+      }
+      function openAuth() {
+        el("realAuthOverlay").classList.add("open");
+        status("");
+      }
+      function closeAuth() {
+        el("realAuthOverlay").classList.remove("open");
+      }
+      function resetAuthPanels() {
+        el("authChoices").style.display = "block";
+        el("emailFields").style.display = "none";
+        el("phoneFields").style.display = "none";
+        status("");
+      }
+      el("profileTrigger").addEventListener("click", () => {
+        if (currentUser) {
+          const who = currentUser.isAnonymous
+            ? "Guest"
+            : currentUser.email || currentUser.phoneNumber || "Signed in";
+          if (
+            confirm(
+              "Signed in as " +
+                who +
+                ". Press OK to log out, or Cancel to close.",
+            )
+          ) {
+            signOut(auth).catch((e) => status(e.message));
+          }
+        } else {
+          pendingRealSwitch = false;
+          openAuth();
+        }
+      });
+      el("authClose").onclick = () => {
+        closeAuth();
+        pendingRealSwitch = false;
+      };
+      el("chooseEmail").onclick = () => {
+        el("authChoices").style.display = "none";
+        el("emailFields").style.display = "block";
+      };
+      el("choosePhone").onclick = () => {
+        el("authChoices").style.display = "none";
+        el("phoneFields").style.display = "block";
+      };
+      el("chooseGuest").onclick = async () => {
+        try {
+          await signInAnonymously(auth);
+        } catch (e) {
+          status(e.message);
+        }
+      };
+      el("emailLogin").onclick = async () => {
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            el("loginEmail").value.trim(),
+            el("loginPassword").value,
+          );
+        } catch (e) {
+          status(e.message);
+        }
+      };
+      el("emailRegister").onclick = async () => {
+        try {
+          await createUserWithEmailAndPassword(
+            auth,
+            el("loginEmail").value.trim(),
+            el("loginPassword").value,
+          );
+        } catch (e) {
+          status(e.message);
+        }
+      };
+      async function createVerifier() {
+        if (verifier) return;
+        verifier = new RecaptchaVerifier(auth, "loginRecaptcha", {
+          size: "normal",
+        });
+        await verifier.render();
+      }
+      el("sendLoginOtp").onclick = async () => {
+        const phone = el("loginPhone").value.trim().replace(/\s+/g, "");
+        if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+          status("Enter phone number with country code, e.g. +91XXXXXXXXXX.");
+          return;
+        }
+        try {
+          await createVerifier();
+          pendingPhone = await signInWithPhoneNumber(auth, phone, verifier);
+          el("loginOtp").style.display = "block";
+          el("verifyLoginOtp").style.display = "block";
+          status("OTP sent. Enter the code received on your phone.", true);
+        } catch (e) {
+          status(e.message);
+          if (verifier) {
+            try {
+              await verifier.clear();
+            } catch {}
+            verifier = null;
+          }
+        }
+      };
+      el("verifyLoginOtp").onclick = async () => {
+        try {
+          if (!pendingPhone) throw new Error("Send an OTP first.");
+          await pendingPhone.confirm(el("loginOtp").value.trim());
+        } catch (e) {
+          status(e.message);
+        }
+      };
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        window.__firebaseUserSignedIn = !!user;
+        if (user) {
+          closeAuth();
+          if (pendingRealSwitch) {
+            pendingRealSwitch = false;
+            document.getElementById("realTab").click();
+          }
+          el("profileTrigger").textContent = "✓";
+          el("profileTrigger").title = user.isAnonymous
+            ? "Guest account"
+            : "Signed in";
+        } else {
+          el("profileTrigger").textContent = "👤";
+          el("profileTrigger").title = "Account login";
+          if (document.getElementById("realTab").classList.contains("active"))
+            document.getElementById("demoTab").click();
+        }
+      });
+      window.requestRealAccountLogin = () => {
+        pendingRealSwitch = true;
+        openAuth();
+      };
+      document.getElementById("drawMenuBtn").addEventListener("click", () => {
+        document.getElementById("menuPop").classList.add("hidden");
+        const t = document.getElementById("toast");
+        t.textContent = "Server is down. Please try again later.";
+        t.classList.add("show");
+        clearTimeout(window.__drawToastTimer);
+        window.__drawToastTimer = setTimeout(
+          () => t.classList.remove("show"),
+          2600,
+        );
+      });
+    </script>
+  </body>
+</html>
